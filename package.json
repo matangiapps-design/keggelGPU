@@ -1,0 +1,13 @@
+{
+  "name": "matangi-gpu-cloud",
+  "version": "0.2.0",
+  "private": true,
+  "description": "MATANGI GPU Cloud dashboard and secured RunPod API bridge",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  }
+}
