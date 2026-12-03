@@ -1,0 +1,28 @@
+name: CUDA build check
+
+on:
+  push:
+    branches:
+      - "upgrade/l40s-build-and-launchers"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  cuda-build:
+    runs-on: ubuntu-22.04
+    container:
+      image: nvidia/cuda:12.4.1-devel-ubuntu22.04
+    steps:
+      - name: Install build tools
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends cmake build-essential git
+      - name: Check CUDA compiler
+        run: nvcc --version
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Configure for NVIDIA L40S
+        run: cmake -S . -B build -DCMAKE_CUDA_ARCHITECTURES=89 -DCMAKE_BUILD_TYPE=Release
+      - name: Compile
+        run: cmake --build build --parallel 2
