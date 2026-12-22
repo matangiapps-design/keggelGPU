@@ -46,3 +46,7 @@ Save required outputs before the notebook session ends. Do not place API keys, b
 ## Scope
 
 This repository currently tests CUDA vector addition. It is not a Kaggle job scheduler, model-serving API, or automatic accelerator for Free-ASTRA/Prism.
+
+## Ready-to-run Kaggle notebook
+
+Open [`notebooks/kaggle-gpu-smoke-test.ipynb`](notebooks/kaggle-gpu-smoke-test.ipynb) in GitHub, download it, and import it into Kaggle. Enable **Accelerator → GPU** in notebook settings, then run the cells from top to bottom. It checks the GPU and toolchain, builds this repository, and runs the CUDA vector-add sample. A successful result validates only that temporary Kaggle session; it does not connect Kaggle to Free-ASTRA or create a persistent worker.
